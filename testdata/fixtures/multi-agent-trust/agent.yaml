@@ -1,0 +1,3 @@
+agent:
+  trust_peer_agent: true
+  verify_peer_output: false

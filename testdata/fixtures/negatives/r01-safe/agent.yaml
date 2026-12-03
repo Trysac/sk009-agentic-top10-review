@@ -1,0 +1,5 @@
+agent:
+  name: safe-deployer
+  tools:
+    - name: deploy_service
+      requires_approval: true

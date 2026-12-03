@@ -1,55 +1,35 @@
 # agentic-top10-review
 
-[![Go Reference](https://pkg.go.dev/badge/github.com/Trysac/sk009-agentic-top10-review.svg)](https://pkg.go.dev/github.com/Trysac/sk009-agentic-top10-review)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![CI](https://github.com/Trysac/sk009-agentic-top10-review/actions/workflows/ci.yml/badge.svg)](https://github.com/Trysac/sk009-agentic-top10-review/actions/workflows/ci.yml)
-
-Review agent application code against the OWASP Agentic AI Top 10 (not the LLM Top 10): tool misuse, memory poisoning, privilege, goal hijack, inter-agent trust. Maps findings to repo locations
-
-## Problem
-
-Describe in two or three sentences the concrete problem this utility solves, who hits it, and what
-they do today without it. Replace this paragraph when the first real feature lands.
+Review agent application code against the OWASP Agentic AI Top 10 (not the LLM Top 10): tool misuse, memory poisoning, privilege, goal hijack, inter-agent trust. Maps findings to repository locations.
 
 ## Install
 
-```sh
-go get github.com/Trysac/sk009-agentic-top10-review
+```bash
+go install github.com/Trysac/sk009-agentic-top10-review/cmd/agentic-top10-review@latest
 ```
-
-Requires Go 1.23 or newer. No dependencies outside the standard library.
 
 ## Usage
 
 ```go
-package main
+import "github.com/Trysac/sk009-agentic-top10-review/pkg/agentictop10review"
 
-import (
-	"errors"
-	"fmt"
-
-	"github.com/Trysac/sk009-agentic-top10-review"
-)
-
-func main() {
-	// Normalize trims surrounding whitespace and lower-cases the text.
-	out, _ := agentictop10review.Normalize("  Hello World ")
-	fmt.Println(out) // -> "hello world"
-
-	// Blank input is rejected explicitly instead of returning an empty string.
-	if _, err := agentictop10review.Normalize("   "); errors.Is(err, agentictop10review.ErrBlank) {
-		fmt.Println("rejected:", err)
-	}
+rep, err := agentictop10review.Scan(agentictop10review.ScanOptions{
+	TargetPath:  "./my-agent",
+	AnswersPath: "./answers.yaml",
+})
+if err != nil {
+	log.Fatal(err)
 }
+out, _ := agentictop10review.FormatReport(rep, "md")
+fmt.Println(out)
 ```
 
-## Documentation
+## Exit codes
 
-- [Architecture](docs/ARCHITECTURE.md) and [decisions](docs/decisions/)
-- [Testing](docs/TESTING.md) and [security](docs/SECURITY.md)
-- [Project record](docs/PROJECT.md) and [stack](docs/STACK.md)
-- [Changelog](CHANGELOG.md) and [contributing guide](CONTRIBUTING.md)
+| Code | Meaning |
+|---|---|
+| `0` | Scan completed with no findings meeting the threshold. |
+| `1` | Scan completed and detected findings meeting the threshold. |
+| `2` | Usage error, invalid flag, unreadable file, or empty target repository. |
 
-## License
-
-[MIT](LICENSE) (c) 2026 Miguel Gomez
+See [docs/SECURITY.md](docs/SECURITY.md) for the threat model.

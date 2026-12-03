@@ -1,0 +1,3 @@
+agent:
+  permissions: "read:reports"
+  shared_master_key: false
