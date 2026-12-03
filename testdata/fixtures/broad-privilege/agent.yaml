@@ -1,0 +1,4 @@
+agent:
+  name: ops-agent
+  permissions: "*"
+  shared_master_key: true

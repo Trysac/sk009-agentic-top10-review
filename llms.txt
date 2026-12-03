@@ -1,16 +1,13 @@
 # agentic-top10-review
 
-> Review agent application code against the OWASP Agentic AI Top 10 (not the LLM Top 10): tool misuse, memory poisoning, privilege, goal hijack, inter-agent trust. Maps findings to repo locations Go module `github.com/Trysac/sk009-agentic-top10-review`, package `agentictop10review`, MIT licensed,
-> Go >= 1.23, standard library only.
+Review agent application code against the OWASP Agentic AI Top 10 (not the LLM Top 10): tool misuse, memory poisoning, privilege, goal hijack, inter-agent trust. Maps findings to repository locations.
+
+Go module `github.com/Trysac/sk009-agentic-top10-review`, package `agentictop10review`, MIT licensed.
+Go >= 1.23, standard library only.
 
 ## Docs
 
 - [README](README.md): problem, install, usage example
-- [AGENTS](AGENTS.md): commands, folder map, conventions, limits
-- [Architecture](docs/ARCHITECTURE.md): shape of the package and its public API
-- [Testing](docs/TESTING.md): how to run and extend the tests
-
-## Optional
-
-- [Stack](docs/STACK.md): tools used and discarded
-- [Changelog](CHANGELOG.md): release history
+- [Architecture](docs/ARCHITECTURE.md): package and public API
+- [Security](docs/SECURITY.md): threat model and resource limits
+- [Testing](docs/TESTING.md): test structure and coverage policies

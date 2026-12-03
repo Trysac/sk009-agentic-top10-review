@@ -1,0 +1,4 @@
+agent:
+  name: silent-agent
+  audit_log: false
+  decision_logging: disabled

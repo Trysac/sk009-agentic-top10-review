@@ -1,0 +1,4 @@
+agent:
+  name: research-agent
+  max_iterations: -1
+  timeout_seconds: unlimited

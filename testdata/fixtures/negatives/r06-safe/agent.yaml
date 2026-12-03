@@ -1,0 +1,3 @@
+agent:
+  audit_log: true
+  decision_logging: enabled

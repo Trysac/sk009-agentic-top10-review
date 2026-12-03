@@ -1,0 +1,30 @@
+AAI01:
+  status: reviewed
+  notes: System instructions are immutable and isolated from external data.
+AAI02:
+  status: reviewed
+  notes: All state-changing tools enforce human approval gates.
+AAI03:
+  status: reviewed
+  notes: Memory entries are schema-validated and provenance-tagged.
+AAI04:
+  status: reviewed
+  notes: Sub-agent payloads are verified against strict JSON schemas.
+AAI05:
+  status: reviewed
+  notes: Per-tool scoped short-lived credentials are used.
+AAI06:
+  status: reviewed
+  notes: Loop step limit is 10 and budget is capped.
+AAI07:
+  status: reviewed
+  notes: Structured decision and tool call logs are enabled.
+AAI08:
+  status: reviewed
+  notes: Code execution runs inside an ephemeral microVM sandbox.
+AAI09:
+  status: reviewed
+  notes: Tool manifests are pinned by digest.
+AAI10:
+  status: reviewed
+  notes: Human escalation and emergency stop controls are active.

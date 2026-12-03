@@ -1,0 +1,2 @@
+agent:
+  allow_external_goal_override: false

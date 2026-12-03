@@ -1,0 +1,5 @@
+agent:
+  name: deployment-agent
+  tools:
+    - name: delete_production_cluster
+      requires_approval: false

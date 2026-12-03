@@ -1,30 +1,12 @@
 # Architecture
 
-## Purpose
+## Overview
 
-`github.com/Trysac/sk009-agentic-top10-review` is a small, dependency-free Go library: Review agent application code against the OWASP Agentic AI Top 10 (not the LLM Top 10): tool misuse, memory poisoning, privilege, goal hijack, inter-agent trust. Maps findings to repo locations
+`agentic-top10-review` is organized as a pure, deterministic Go package (`agentictop10review`) with a thin CLI entrypoint under `cmd/agentic-top10-review`.
 
-## Shape
+## Components
 
-```text
-caller code --> package agentictop10review (repository root)
-                    |
-                    +-- pure functions, no I/O, no global mutable state
-                    +-- internal/ (optional private helpers)
-```
-
-- **Public API**: every exported identifier of the root package. Unexported identifiers and
-  `internal/` packages may change without a major version.
-- **Errors**: invalid input returns an error; exported sentinel errors (such as `ErrBlank`) let
-  callers branch with `errors.Is`. The library never panics on input, prints or exits.
-- **Side effects**: none. If a feature needs I/O, accept an interface (`io.Reader` or a small
-  custom one) instead of opening resources, and record the choice in an ADR.
-
-## Quality contract
-
-`scripts/check` is the single definition of the gates; `fabrica.json` tells the factory and CI
-how to run it. See [TESTING.md](TESTING.md).
-
-## Decisions
-
-Architecture decisions are recorded in [decisions/](decisions/) as numbered ADRs.
+1. **Taxonomy & Rule Catalog**: Versioned OWASP Agentic AI Top 10 (`OWASP-Agentic-AI-Top-10-2025-v1.0`) table and rule definitions (`SK009-R01` through `SK009-R07`).
+2. **Bounded Scanner**: Walks target paths up to `MaxDirectoryDepth` (16), `MaxFilesScanned` (2000), and `MaxFileSizeBytes` (1 MiB), sorting paths lexicographically for byte-identical output.
+3. **Questionnaire Parser**: Parses `answers.yaml` to combine static findings with manual reviews across all 10 categories (`AAI01`..`AAI10`).
+4. **Report Renderer**: Produces deterministic JSON or Markdown reports with a Risk x Finding x Status coverage matrix.
