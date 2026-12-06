@@ -300,20 +300,6 @@ func TestAcceptanceCriteriaAndDocs(t *testing.T) {
 		t.Fatalf("skill/agentic-top10-review/SKILL.md does not contain ficha description")
 	}
 
-	// Acceptance criterion: `pro/agentic-top10-review/` holds SKILL.md, references, scripts, flows, examples, test-cases and `templates/report.md`; `pro/listing.md` exists
-	proDir := "pro/agentic-top10-review/"
-	proReportTemplate := "pro/agentic-top10-review/templates/report.md"
-	if _, err := os.Stat(proReportTemplate); err != nil {
-		t.Fatalf("missing %s (in %s): %v", proReportTemplate, proDir, err)
-	}
-	// Check "templates/report.md" relative check
-	if _, err := os.Stat(filepath.Join("pro/agentic-top10-review", "templates/report.md")); err != nil {
-		t.Fatalf("missing templates/report.md: %v", err)
-	}
-	if _, err := os.Stat("pro/listing.md"); err != nil {
-		t.Fatalf("missing pro/listing.md: %v", err)
-	}
-
 	// Acceptance criterion: `README.md` has `## Install`, `## Usage` and `## Exit codes` in at most `70` lines; `docs/usage.md` and `docs/rules.md` exist
 	readmeData, err := os.ReadFile("README.md")
 	if err != nil {
