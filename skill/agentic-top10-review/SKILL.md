@@ -1,6 +1,8 @@
 ---
 name: agentic-top10-review
 description: "Review agent application code against the OWASP Agentic AI Top 10 (not the LLM Top 10): tool misuse, memory poisoning, privilege, goal hijack, inter-agent trust. Maps findings to repo locations."
+metadata:
+  version: "1.0.0"
 ---
 
 # OWASP Agentic AI Top 10 Review (Lite)
@@ -13,6 +15,14 @@ Use this skill to review autonomous agent source code and configuration files ag
 - "What agentic risks does this code have?"
 - "Map my agent app to risks"
 - "Security checklist for autonomous agents"
+
+## When NOT to use
+
+- Classic LLM application risks (prompt injection in a chatbot, output handling) with no tools or autonomy: review against the OWASP LLM Top 10 instead.
+- Designing the security model of an agent that does not exist yet: start with agent-threat-model; this review maps findings to existing code.
+- Agent instruction files such as AGENTS.md or CLAUDE.md: use agent-instructions-injection-review.
+- MCP server configs and tool surfaces: use mcp-security-review.
+- Proving the agent is safe: the lite script is pattern based and covers a subset of the ten categories; a clean run is a starting point for a manual review.
 
 ## Agent Flow
 
