@@ -1,6 +1,6 @@
 ---
 name: agentic-top10-review
-description: "Review agent application code against the OWASP Agentic AI Top 10 (not the LLM Top 10): tool misuse, memory poisoning, privilege, goal hijack, inter-agent trust. Maps findings to repo locations."
+description: "Review agent application code against the OWASP Agentic AI Top 10 (not the LLM Top 10): tool misuse, memory poisoning, privilege, goal hijack, inter-agent trust. Use when code gives an agent tools, memory or other agents."
 metadata:
   version: "1.0.0"
 ---
@@ -36,7 +36,7 @@ Use this skill to review autonomous agent source code and configuration files ag
 ## Running the Lite Script
 
 ```sh
-sh skill/agentic-top10-review/scripts/scan-lite.sh <target-directory>
+sh scripts/scan-lite.sh <target-directory>
 ```
 
 - Prints findings as `file:line: RULE message`.

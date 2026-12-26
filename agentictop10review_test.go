@@ -295,7 +295,7 @@ func TestAcceptanceCriteriaAndDocs(t *testing.T) {
 	if err != nil {
 		t.Fatalf("reading skill/agentic-top10-review/SKILL.md: %v", err)
 	}
-	expectedDesc := "Review agent application code against the OWASP Agentic AI Top 10 (not the LLM Top 10): tool misuse, memory poisoning, privilege, goal hijack, inter-agent trust. Maps findings to repo locations."
+	expectedDesc := "Review agent application code against the OWASP Agentic AI Top 10 (not the LLM Top 10): tool misuse, memory poisoning, privilege, goal hijack, inter-agent trust. Use when code gives an agent tools, memory or other agents."
 	if !strings.Contains(string(skillData), expectedDesc) {
 		t.Fatalf("skill/agentic-top10-review/SKILL.md does not contain ficha description")
 	}
